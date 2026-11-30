@@ -36,6 +36,10 @@ ExtensionUtility::configurePlugin(
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
 
+// The ajax request in filter.js sends this parameter without a cHash. The filter action is uncached (USER_INT).
+$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] =
+    'tx_in2studyfinder_filter[currentPage]';
+
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['ext/install']['update']['studyCourseSlug']
     = StudyCourseSlugUpdater::class;
 
